@@ -1,0 +1,76 @@
+<!-- =========================
+NEW PROFESSIONAL index.html
+========================= -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cyber Phishing Detector</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            BlackShield Scanner
+            
+        </h1>
+
+        <p class="subtitle">
+            AI Powered Threat Intelligence Scanner
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <div class="input-box">
+
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="Enter suspicious URL..."
+                    required>
+
+            </div>
+
+            <button type="submit">
+
+                SCAN WEBSITE
+
+            </button>
+
+        </form>
+
+        <div class="scan-box">
+
+            <div class="scan-line"></div>
+
+        </div>
+
+        {% if prediction_text %}
+
+            <div class="result">
+
+                {{ prediction_text }}
+
+            </div>
+
+        {% endif %}
+
+        <div class="hacker-text">
+
+            INITIALIZING THREAT ANALYSIS...
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
